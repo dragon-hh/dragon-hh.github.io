@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek Harness 拆开了什么？ · DragonSight</title><meta name="description" content="同一个模型，换个编程工具就像换了个脑子。我拆开了模型外面的那一层。">
+<meta name="theme-color" content="#fdfaf4"><meta property="og:title" content="DeepSeek Harness 拆开了什么？ · DragonSight"><meta property="og:description" content="同一个模型，换个编程工具就像换了个脑子。我拆开了模型外面的那一层。">
+<meta property="og:image" content="https://dragon-hh.github.io/assets/mountain.webp"><meta property="og:url" content="https://dragon-hh.github.io/articles/deepseek-harness/">
+<link rel="canonical" href="https://dragon-hh.github.io/articles/deepseek-harness/"><link rel="icon" href="/assets/dragon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="DragonSight 文章" href="/feed.xml">
+<link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css"><script defer src="/assets/app.js"></script></head>
+<body id="top"><a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="/"><img width="39" height="32" src="/assets/dragon.svg" alt="">DragonSight</a>
+<nav aria-label="主导航" id="nav"><a href="/">首页</a><a href="/articles/" aria-current="page">文章</a><a href="/daily/">AI 日报</a><a href="/projects/">项目</a><a href="/about/">关于我</a></nav>
+<div class="tools"><button class="search-open icon" title="搜索全站 (Ctrl + K)" aria-label="搜索全站" aria-haspopup="dialog"><svg class="i i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg></button><span class="sep"></span><a class="icon rss" href="/feed.xml" title="订阅文章 RSS" aria-label="订阅文章 RSS"><svg class="i i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2" fill="currentColor"/></svg></a>
+<button class="icon menu" aria-controls="nav" aria-label="展开导航" aria-expanded="false"><svg class="i i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div></header>
+<main class="wrap" id="main"><article class="reader"><a class="back" href="/articles/"><svg class="i i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H4m6-6-6 6 6 6"/></svg> 所有文章</a>
+ <h1>DeepSeek Harness 拆开了什么？</h1><div class="meta"><span>工具拆解</span><b>·</b><time datetime="2026-08-16">2026.08.16</time><b>·</b>3 分钟阅读</div>
+ <div class="frame"><div class="cover c1"></div></div>
+ <div class="article-tools"><span>LIGHT · 口播整理</span><a href="https://www.douyin.com/video/7674476034914551154" target="_blank" rel="noopener noreferrer">看原视频 <svg class="i i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button id="copy"><svg class="i i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></svg> <span role="status">复制链接</span></button></div>
+ <div class="prose"><p>一个现在还很难用的 AI 工具，两天拿下 github 10 万 Star。它叫 DeepSeek Harness。开发者到底看中了什么？关键不在于它现在好不好用，而在 DeepSeek 把过去藏在 AI 产品背后的那一整层能力，全部拆开了。</p>
+<p>先说人话，什么是 Harness。模型只是大脑。它想真正干活，还需要工具、记忆、文件权限、沙箱、上下文管理以及一套决定“下一步该做什么”的 Agent 循环，这些东西加在一起，才是 Harness。</p>
+<p>所以同一个模型，放进不同的 Agent 产品里，表现可能完全不同。差距不一定出在模型能力，而是有没有一套系统，把它的能力稳定地组织起来。</p>
+<p>Claude Code、Codex 走的是产品路线：厂商把整套 Harness 做好，你在里面接工具、装 Skill，然后直接用。</p>
+<p>DeepSeek Harness 走的是另外一条路：从模型适配器、工具注册、会话日志，到 Agent 循环和界面，几乎每一层都做成插件。官方给它的定位就一句话——一切皆插件。</p>
+<p>这也是它为什么不叫 DeepSeek Code。它想做的不是又一个Coding agent，而是一套可以被重新组合的 Agent 底盘。</p>
+<p>底下撑着这套系统的，是一个叫 Cordis 的内核。</p>
+<p>Cordis 主要解决两个问题。</p>
+<p>第一，插件卸载以后，它之前注册的能力和产生的影响，能不能干净地撤销。</p>
+<p>第二，一个插件依赖的能力发生变化以后，它能不能重新找到依赖，继续工作。</p>
+<p>翻译成人话就是：Agent 干活干到一半，你可以给它换工具、换模型，甚至换掉一部分运行逻辑，而不是每改一个地方，就把整套系统推倒重来。</p>
+<p>最有想象力的是它的“创造模式”。</p>
+<p>Agent 可以检查自己当前有哪些插件、缺什么能力，再尝试创建一个新插件，挂回正在运行的环境里。就像工人干到一半发现没有扳手，不是停下来等人送，而是现场造一把，装上以后接着干。当然，先别急着把 Claude Code 和 Codex 都卸了。</p>
+<p>DeepSeek Harness 目前还是开发者预览版，官方也明确提醒会有破坏兼容性的更新。</p>
+<p>如果你只是想让 AI 帮你写代码，成熟产品依然更省事。但如果你想研究 Agent 工作原理、给公司定制一套专属 Agent，或者想亲手替换它的界面、工具和运行规则，这套东西就非常值得看。</p>
+<p>想体验的话，装好 Node.js，只需要一行命令：</p>
+<p>npx @deepseek-ai/dsh web</p>
+<p>DeepSeek 这次开源的，不只是一个 Agent，而是“Agent 应该怎么被组装”这件事。</p>
+<p>未来 AI 的竞争，也不只是谁的模型跑分更高，而是谁能把模型、工具、权限和流程，组织成一套能稳定干活、还能持续变化的系统。</p></div>
+ <div class="next"><span>继续阅读</span><a class="more" href="/articles/matt-pocock-skills/">写代码前，AI 先问了我 25 个问题 <svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div></article></main>
+<footer><div class="wrap foot"><span>© 2026 DragonSight <span class="byline"> · LIGHT</span></span><div class="foot-links"><a href="/about/">关于我</a><a href="/feed.xml">RSS</a><a href="https://github.com/dragon-hh" target="_blank" rel="noopener noreferrer">GitHub <svg class="i i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="icon" href="#top" aria-label="回到顶部"><svg class="i i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div></div></footer>
+<dialog id="find" aria-label="全站搜索"><div class="query"><svg class="i i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg><input aria-label="输入搜索内容" type="search" autocomplete="off" placeholder="搜索文章、项目、日报…" autofocus>
+<button class="icon close" aria-label="关闭搜索"><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div><div id="results" aria-live="polite"></div><small>↑ ↓ 选择　 Enter 打开　 Esc 关闭</small></dialog>
+</body></html>

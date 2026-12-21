@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一次调研，Claude Code 派出了 104 个 Agent · DragonSight</title><meta name="description" content="我跟着一份调研报告，看它怎么拆问题、找证据、交叉验证，又怎么控制预算。">
+<meta name="theme-color" content="#fdfaf4"><meta property="og:title" content="一次调研，Claude Code 派出了 104 个 Agent · DragonSight"><meta property="og:description" content="我跟着一份调研报告，看它怎么拆问题、找证据、交叉验证，又怎么控制预算。">
+<meta property="og:image" content="https://dragon-hh.github.io/assets/mountain.webp"><meta property="og:url" content="https://dragon-hh.github.io/articles/claude-workflow/">
+<link rel="canonical" href="https://dragon-hh.github.io/articles/claude-workflow/"><link rel="icon" href="/assets/dragon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="DragonSight 文章" href="/feed.xml">
+<link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css"><script defer src="/assets/app.js"></script></head>
+<body id="top"><a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="/"><img width="39" height="32" src="/assets/dragon.svg" alt="">DragonSight</a>
+<nav aria-label="主导航" id="nav"><a href="/">首页</a><a href="/articles/" aria-current="page">文章</a><a href="/daily/">AI 日报</a><a href="/projects/">项目</a><a href="/about/">关于我</a></nav>
+<div class="tools"><button class="search-open icon" title="搜索全站 (Ctrl + K)" aria-label="搜索全站" aria-haspopup="dialog"><svg class="i i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg></button><span class="sep"></span><a class="icon rss" href="/feed.xml" title="订阅文章 RSS" aria-label="订阅文章 RSS"><svg class="i i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2" fill="currentColor"/></svg></a>
+<button class="icon menu" aria-controls="nav" aria-label="展开导航" aria-expanded="false"><svg class="i i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div></header>
+<main class="wrap" id="main"><article class="reader"><a class="back" href="/articles/"><svg class="i i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H4m6-6-6 6 6 6"/></svg> 所有文章</a>
+ <h1>一次调研，Claude Code 派出了 104 个 Agent</h1><div class="meta"><span>AI 编程</span><b>·</b><time datetime="2026-05-31">2026.05.31</time><b>·</b>4 分钟阅读</div>
+ 
+ <div class="article-tools"><span>LIGHT · 口播整理</span><a href="https://www.douyin.com/video/7646043210150267891" target="_blank" rel="noopener noreferrer">看原视频 <svg class="i i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button id="copy"><svg class="i i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></svg> <span role="status">复制链接</span></button></div>
+ <div class="prose"><p>Claude Code 刚出了一个功能，叫 Workflow。</p>
+<p>它让 Claude Code从自己写代码，变成组织 一群agent干活。</p>
+<p>我用它跑了一次deep-research，25 分钟，104 个 agent，280 万 token。</p>
+<p>跑完我只有一个感觉：这项技术可能将成为Anthropic，继MCP、Skill之后的又一重大创新。</p>
+<p>提到工作流，大家肯定会想到dify、coze。</p>
+<p>但 Claude Code 这里的Workflow，不太一样。</p>
+<p>它是你描述一个任务，Claude 就会写一个 JS 编排脚本，把任务拆成阶段，把不同阶段分给不同 agent，在后台协调数十到数百个subagent，最终交付结果，提升复杂长任务的可靠性。</p>
+<p>听着是不是有点像以前的agent teams，workflow把以前的临时agent团队搭配，固化为代码，把它变成一个可审计、可复用、可版本控制的东西，而不是每次都靠模型临场发挥。</p>
+<p>拿官方内置的deep-research这个工作流举例，主要分为五个阶段。</p>
+<p>第一阶段，多维拆解 Scope。</p>
+<p>把你的问题拆成5个不同角度的搜索词，确保后面不会只搜一个方向。</p>
+<p>第二阶段，并发搜索 Search。</p>
+<p>5个 agent 同时去搜，每个角度各自找4-6条结果，互不等待。</p>
+<p>第三阶段，去重提取Fetch+Extract。</p>
+<p>去重后抓取最多15个网页，每个页面提取2-5条“可证伪的具体结论”。</p>
+<p>第四阶段，交叉验证 Verify。</p>
+<p>每条结论派3个持怀疑态度的agent独立去找反证，2票反对就淘汰。</p>
+<p>最后是，合并综合Synthesize。</p>
+<p>把通过验证的结论合并、按置信度排序，写成带来源引用的最终报告。</p>
+<p>比如我这里用deep-research深度调研一下claudecode最新版的workflow功能，写一篇文章。</p>
+<p>它启动了这五个流程，最后一共花了25分钟，动用了104 个 Agent、花费280 万 token，验证了 25 条声明，输出了完整的文章。</p>
+<p>接下来让我们看看claudecode 25分钟的成果。</p>
+<p>包括workflow的核心定位、与 Agent Teams 的本质区别、运行时限制、甚至内置工作流：deep-research它也研究的清清楚楚，完成度很不错。</p>
+<p>这时候一定有很多人问了，这么玩，我的token是不是要爆炸了。</p>
+<p>多 agent 听起来很爽，但没有预算控制，它就是 token 粉碎机。</p>
+<p>所以 Workflow 里有一个很关键的设计，是可以直接在任务里写预算，比如workflow 100k。</p>
+<p>Claude Code会根据这个预算规划 agent 数量、每个阶段的深度和最后收敛方式。</p>
+<p>说了这么多，workflow如何使用呢，两种方法：第一，在提示词里直接提到workflow这个词，此时workflow会变为彩色。</p>
+<p>第二，使用 /effort ultracode 开启。</p>
+<p>这样claude就会根据你的任务自动生成工作流程。</p>
+<p>使用 /workflows可以查看你当前正在跑的工作流，包括每个阶段的执行情况，agent数量。</p>
+<p>回到 Claude Code Workflow 这件事，它不是一个新功能那么简单。</p>
+<p>它是 AI 编程开始从个人能力，转向组织能力的信号。</p>
+<p>以前我们问，一个模型能不能写代码。</p>
+<p>后来我们问，一个 agent 能不能独立完成任务。</p>
+<p>现在我们要问的是：一个系统能不能组织多个 agent，在预算内、可验证地完成复杂任务。</p></div>
+ <div class="next"><span>继续阅读</span><a class="more" href="/articles/codex-pet/">我给 Codex 养了一只小龙 <svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div></article></main>
+<footer><div class="wrap foot"><span>© 2026 DragonSight <span class="byline"> · LIGHT</span></span><div class="foot-links"><a href="/about/">关于我</a><a href="/feed.xml">RSS</a><a href="https://github.com/dragon-hh" target="_blank" rel="noopener noreferrer">GitHub <svg class="i i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="icon" href="#top" aria-label="回到顶部"><svg class="i i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div></div></footer>
+<dialog id="find" aria-label="全站搜索"><div class="query"><svg class="i i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg><input aria-label="输入搜索内容" type="search" autocomplete="off" placeholder="搜索文章、项目、日报…" autofocus>
+<button class="icon close" aria-label="关闭搜索"><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div><div id="results" aria-live="polite"></div><small>↑ ↓ 选择　 Enter 打开　 Esc 关闭</small></dialog>
+</body></html>

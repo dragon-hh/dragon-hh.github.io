@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>让 Codex 自己调度自己 · DragonSight</title><meta name="description" content="项目规则、会话协作、记忆和 Skill，怎样让几个任务分头干活，又不把主对话塞满？">
+<meta name="theme-color" content="#fdfaf4"><meta property="og:title" content="让 Codex 自己调度自己 · DragonSight"><meta property="og:description" content="项目规则、会话协作、记忆和 Skill，怎样让几个任务分头干活，又不把主对话塞满？">
+<meta property="og:image" content="https://dragon-hh.github.io/assets/mountain.webp"><meta property="og:url" content="https://dragon-hh.github.io/articles/codex-workflow/">
+<link rel="canonical" href="https://dragon-hh.github.io/articles/codex-workflow/"><link rel="icon" href="/assets/dragon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="DragonSight 文章" href="/feed.xml">
+<link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css"><script defer src="/assets/app.js"></script></head>
+<body id="top"><a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="/"><img width="39" height="32" src="/assets/dragon.svg" alt="">DragonSight</a>
+<nav aria-label="主导航" id="nav"><a href="/">首页</a><a href="/articles/" aria-current="page">文章</a><a href="/daily/">AI 日报</a><a href="/projects/">项目</a><a href="/about/">关于我</a></nav>
+<div class="tools"><button class="search-open icon" title="搜索全站 (Ctrl + K)" aria-label="搜索全站" aria-haspopup="dialog"><svg class="i i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg></button><span class="sep"></span><a class="icon rss" href="/feed.xml" title="订阅文章 RSS" aria-label="订阅文章 RSS"><svg class="i i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2" fill="currentColor"/></svg></a>
+<button class="icon menu" aria-controls="nav" aria-label="展开导航" aria-expanded="false"><svg class="i i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div></header>
+<main class="wrap" id="main"><article class="reader"><a class="back" href="/articles/"><svg class="i i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H4m6-6-6 6 6 6"/></svg> 所有文章</a>
+ <h1>让 Codex 自己调度自己</h1><div class="meta"><span>AI 编程</span><b>·</b><time datetime="2026-09-23">2026.09.23</time><b>·</b>4 分钟阅读</div>
+ <div class="frame"><div class="cover c0"></div></div>
+ <div class="article-tools"><span>LIGHT · 口播整理</span><a href="https://www.douyin.com/video/7688699664942170586" target="_blank" rel="noopener noreferrer">看原视频 <svg class="i i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button id="copy"><svg class="i i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></svg> <span role="status">复制链接</span></button></div>
+ <div class="prose"><p>这是一期codex高级使用技巧的视频。</p>
+<p>今天我把Codex里最容易被忽略，但也最能提升你使用效率的四个机制，一次性讲透。</p>
+<h2>项目规则和全局规则</h2>
+<p>Codex是按项目来工作的，你打开的每一个项目都是一个独立的工作区，而每个工作区都有属于自己的AGENTS.md。</p>
+<p>这里稍微解释一下agents.md，它是指导codex如何工作的一个说明文件。你的每次对话，它都会被当做提示词，注入到上下文中。</p>
+<p>但这里有个细节很多人不知道。Codex真正生效的规则，不是单一的一份文件，而是项目级AGENTS.md叠加全局AGENTS.md合并之后的结果。</p>
+<p>全局AGENTS.md负责的是你所有项目通用的工作习惯和要求。而项目级AGENTS.md负责的是这个项目独有的、可能和你平时习惯完全相反的特殊约定。</p>
+<h2>任务之间怎样协作</h2>
+<p>你在Codex里的每一次会话，本质上就是一个任务。而任务和任务之间，是可以相互通信、相互派发任务的。</p>
+<p>这就延伸出一个高阶的玩法，叫多任务协作。</p>
+<p>你可以专门开一个任务负责跟你对话、确认需求、讨论设计，再把具体功能实现分发给其他任务执行。</p>
+<p>这样做的好处是，你的主会话上下文会一直保持干净，不会被大量的代码细节和执行日志污染。既节省token，也大大减少了上下文被压缩、丢失细节的次数。</p>
+<p>所以有经验的使用者，已经开始把每一个任务当成一个独立的agent在用。主任务是总控agent，负责调度和拍板。其他任务分别扮演前端agent、后端agent、测试agent，各司其职。</p>
+<p>这套玩法玩到极致，就是让Codex自己调度自己。你只需要在总控层面下达意图，双手基本可以解放出来。</p>
+<h2>Codex 的全局记忆</h2>
+<p>这套记忆机制是全局生效的，但又能按项目做软隔离。它是自动生成的。当一个任务的闲置时长超过一定阈值，Codex会自动从这段对话里提取值得长期保留的内容，写入本地的memories目录。</p>
+<p>这个目录里一共有五层结构。</p>
+<p>第一层是记忆摘要文件，它是长期记忆的摘要和索引。每次对话都会当做提示词注入到上下文中。</p>
+<p>第二层是MEMORY.md，是agent从所有历史记录里总结出来的长期沉淀。按需检索，不是每次都加载。</p>
+<p>第三层是skills目录，是Codex把历史任务里踩过的坑、总结出的经验，固化成了一套可以重复执行的SOP。</p>
+<p>第四层是任务摘要目录，相当于某一次具体任务的案例档案。</p>
+<p>第五层，是最原始的rollout记录。精确到每一步、每一个工具调用的原始输出。其实就是完整的对话记录。</p>
+<p>整套系统运转的逻辑是这样的。启动的时候只带上AGENTS.md和记忆摘要文件，也就是明确的规则加上高密度的记忆索引。</p>
+<p>等到真正涉及相关问题，再往下查MEMORY.md这本长期记忆手册。如果还不够，再钻进具体的任务摘要，乃至最原始的工具调用证据。</p>
+<h2>Skill 的渐进式加载</h2>
+<p>Codex在每次启动的时候，并不会把所有skill的完整内容都塞进上下文。它只会加载所有skill的元数据，也就是skill的名字和简介。</p>
+<p>只有真正用到某个skill的时候，才会把它的完整内容拉进来。</p>
+<p>而且skill本身是分层生效的，分成全局skill和项目级skill两种。</p>
+<p>跟项目强相关的经验，放进项目级skill目录。而那些真正放之四海而皆准的规则，才放进全局skill目录。</p>
+<p>正因为这套机制，skill的数量并不是越多越好。堆得越多，元数据本身占用的上下文就越大，检索效率反而会下降。</p>
+<p>你把这四个机制放在一起看，会发现它们其实都指向同一件事。项目和全局的分层、任务之间的隔离与协作、记忆的分级检索、skill的按需加载，本质上都是在做同一种取舍。用最少的上下文，换取最准确的判断。</p>
+<p>这也是我觉得真正值得你带走的一个方法论。无论你以后用的是Codex，还是任何一套智能体系统，包括claudecode、workbuddy、hermes，凡是涉及到长期记忆和规则管理的地方，都可以按照这个分层思路去设计。先给一份高密度的索引，让系统知道去哪找。真正用到的时候，再逐层深挖到细节。</p></div>
+ <div class="next"><span>继续阅读</span><a class="more" href="/articles/deepseek-harness/">DeepSeek Harness 拆开了什么？ <svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div></article></main>
+<footer><div class="wrap foot"><span>© 2026 DragonSight <span class="byline"> · LIGHT</span></span><div class="foot-links"><a href="/about/">关于我</a><a href="/feed.xml">RSS</a><a href="https://github.com/dragon-hh" target="_blank" rel="noopener noreferrer">GitHub <svg class="i i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="icon" href="#top" aria-label="回到顶部"><svg class="i i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div></div></footer>
+<dialog id="find" aria-label="全站搜索"><div class="query"><svg class="i i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg><input aria-label="输入搜索内容" type="search" autocomplete="off" placeholder="搜索文章、项目、日报…" autofocus>
+<button class="icon close" aria-label="关闭搜索"><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div><div id="results" aria-live="polite"></div><small>↑ ↓ 选择　 Enter 打开　 Esc 关闭</small></dialog>
+</body></html>

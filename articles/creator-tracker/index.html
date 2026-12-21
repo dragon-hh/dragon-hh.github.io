@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我关注了 20 多个 AI 博主，却不用再刷主页 · DragonSight</title><meta name="description" content="把博主更新、视频转写和摘要放进一张飞书表。这是第一版的搭建过程。">
+<meta name="theme-color" content="#fdfaf4"><meta property="og:title" content="我关注了 20 多个 AI 博主，却不用再刷主页 · DragonSight"><meta property="og:description" content="把博主更新、视频转写和摘要放进一张飞书表。这是第一版的搭建过程。">
+<meta property="og:image" content="https://dragon-hh.github.io/assets/mountain.webp"><meta property="og:url" content="https://dragon-hh.github.io/articles/creator-tracker/">
+<link rel="canonical" href="https://dragon-hh.github.io/articles/creator-tracker/"><link rel="icon" href="/assets/dragon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="DragonSight 文章" href="/feed.xml">
+<link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css"><script defer src="/assets/app.js"></script></head>
+<body id="top"><a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="/"><img width="39" height="32" src="/assets/dragon.svg" alt="">DragonSight</a>
+<nav aria-label="主导航" id="nav"><a href="/">首页</a><a href="/articles/" aria-current="page">文章</a><a href="/daily/">AI 日报</a><a href="/projects/">项目</a><a href="/about/">关于我</a></nav>
+<div class="tools"><button class="search-open icon" title="搜索全站 (Ctrl + K)" aria-label="搜索全站" aria-haspopup="dialog"><svg class="i i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg></button><span class="sep"></span><a class="icon rss" href="/feed.xml" title="订阅文章 RSS" aria-label="订阅文章 RSS"><svg class="i i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2" fill="currentColor"/></svg></a>
+<button class="icon menu" aria-controls="nav" aria-label="展开导航" aria-expanded="false"><svg class="i i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div></header>
+<main class="wrap" id="main"><article class="reader"><a class="back" href="/articles/"><svg class="i i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H4m6-6-6 6 6 6"/></svg> 所有文章</a>
+ <h1>我关注了 20 多个 AI 博主，却不用再刷主页</h1><div class="meta"><span>独立开发</span><b>·</b><time datetime="2026-06-20">2026.06.20</time><b>·</b>3 分钟阅读</div>
+ 
+ <div class="article-tools"><span>LIGHT · 口播整理</span><a href="https://www.douyin.com/video/7653483212706989210" target="_blank" rel="noopener noreferrer">看原视频 <svg class="i i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button id="copy"><svg class="i i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></svg> <span role="status">复制链接</span></button></div>
+ <div class="prose"><p>我关注了20多个AI博主，但我已经不用一个个刷他们的主页了。他们一发新视频，标题、文案、播放数据、口播稿，甚至评论都会自动进这张飞书表。我每天打开飞书，就能看到他们都在发什么、哪些内容数据好、哪些观点比较有意思。</p>
+<p>做内容的人应该都有这个感受：</p>
+<p>你想追踪同行、研究竞品，但关注的博主一多，根本顾不过来。手动刷主页？效率极低。靠平台推送？漏掉的永远比推给你的多。</p>
+<p>所以大多数人的&quot;同行研究&quot;，都是碎片化的、不系统的。</p>
+<p>而我的做法是——把这件事直接交给Codex进行自动化流程。</p>
+<p>今天带大家拆一下，这套系统是怎么运转的。</p>
+<p>首先，我维护了一份约20个AI博主的名单。</p>
+<p>有粉丝百万的头部大号，也有粉丝不多但内容质量很高的腰部创作者。筛选标准只有一个：内容有值得我借鉴和学习的地方。</p>
+<p>定时任务每天触发，系统自动完成四步：</p>
+<p>第一步，抓取每个博主最新的一条视频；</p>
+<p>第二步，提取元数据——视频标题、正文文案，以及播放量、点赞量、评论量的数据快照；</p>
+<p>第三步，提取音频，转写成完整口播稿；</p>
+<p>第四步，把口播稿喂给Agent，生成三个版本：原始文稿、摘要总结、核心要点，以及一份可以直接参考的改编文案框架。</p>
+<p>有更新就全套处理，没更新跳过。全程零人工干预。</p>
+<p>最终所有数据，都落进飞书多维表格。</p>
+<p>这里有两张关联表——博主表和视频表，双向联动。在博主表里点进任何一个人，能看到他所有的视频记录；点开某一条视频，就能看到完整的数据快照、AI摘要、和原始口播稿。</p>
+<p>选题参考、竞品分析、内容学习——一个入口全搞定。</p>
+<p>这套系统的全部代码我已经开源，大家可以直接 fork，按自己的需求改造。</p>
+<p>有一点要说明：当前版本针对的是B站。</p>
+<p>为什么不做抖音？因为抖音视频的批量采集，在技术实现上比B站复杂。但这套系统的核心逻辑是完全通用的——换掉数据接口就能接入任何平台。而且现在大多数博主都在多平台同步发内容，用B站做数据源，覆盖范围完全够用。</p>
+<p>抖音适配版本我后续也会做，单条视频下载已经跑通了，批量化是下一步。</p>
+<p>这套系统的本质是：把低效的人工刷新，变成高效的结构化情报。</p>
+<p>如果你也在做内容，或者想用AI做系统性的同行研究——这套思路完全可以直接拿去用。</p></div>
+ <div class="next"><span>继续阅读</span><a class="more" href="/articles/daily-input/">每天早上，让两份 AI 日报来找我 <svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div></article></main>
+<footer><div class="wrap foot"><span>© 2026 DragonSight <span class="byline"> · LIGHT</span></span><div class="foot-links"><a href="/about/">关于我</a><a href="/feed.xml">RSS</a><a href="https://github.com/dragon-hh" target="_blank" rel="noopener noreferrer">GitHub <svg class="i i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="icon" href="#top" aria-label="回到顶部"><svg class="i i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div></div></footer>
+<dialog id="find" aria-label="全站搜索"><div class="query"><svg class="i i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg><input aria-label="输入搜索内容" type="search" autocomplete="off" placeholder="搜索文章、项目、日报…" autofocus>
+<button class="icon close" aria-label="关闭搜索"><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div><div id="results" aria-live="polite"></div><small>↑ ↓ 选择　 Enter 打开　 Esc 关闭</small></dialog>
+</body></html>

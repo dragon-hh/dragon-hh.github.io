@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>写代码前，AI 先问了我 25 个问题 · DragonSight</title><meta name="description" content="试了一套 Matt Pocock 的 Skills，从一句模糊的需求，一路走到能验收的功能。">
+<meta name="theme-color" content="#fdfaf4"><meta property="og:title" content="写代码前，AI 先问了我 25 个问题 · DragonSight"><meta property="og:description" content="试了一套 Matt Pocock 的 Skills，从一句模糊的需求，一路走到能验收的功能。">
+<meta property="og:image" content="https://dragon-hh.github.io/assets/mountain.webp"><meta property="og:url" content="https://dragon-hh.github.io/articles/matt-pocock-skills/">
+<link rel="canonical" href="https://dragon-hh.github.io/articles/matt-pocock-skills/"><link rel="icon" href="/assets/dragon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="DragonSight 文章" href="/feed.xml">
+<link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css"><script defer src="/assets/app.js"></script></head>
+<body id="top"><a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="/"><img width="39" height="32" src="/assets/dragon.svg" alt="">DragonSight</a>
+<nav aria-label="主导航" id="nav"><a href="/">首页</a><a href="/articles/" aria-current="page">文章</a><a href="/daily/">AI 日报</a><a href="/projects/">项目</a><a href="/about/">关于我</a></nav>
+<div class="tools"><button class="search-open icon" title="搜索全站 (Ctrl + K)" aria-label="搜索全站" aria-haspopup="dialog"><svg class="i i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg></button><span class="sep"></span><a class="icon rss" href="/feed.xml" title="订阅文章 RSS" aria-label="订阅文章 RSS"><svg class="i i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2" fill="currentColor"/></svg></a>
+<button class="icon menu" aria-controls="nav" aria-label="展开导航" aria-expanded="false"><svg class="i i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div></header>
+<main class="wrap" id="main"><article class="reader"><a class="back" href="/articles/"><svg class="i i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H4m6-6-6 6 6 6"/></svg> 所有文章</a>
+ <h1>写代码前，AI 先问了我 25 个问题</h1><div class="meta"><span>AI 编程</span><b>·</b><time datetime="2026-07-18">2026.07.18</time><b>·</b>4 分钟阅读</div>
+ <div class="frame"><div class="cover c2"></div></div>
+ <div class="article-tools"><span>LIGHT · 口播整理</span><a href="https://www.douyin.com/video/7663836228005919667" target="_blank" rel="noopener noreferrer">看原视频 <svg class="i i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button id="copy"><svg class="i i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></svg> <span role="status">复制链接</span></button></div>
+ <div class="prose"><p>我最近让 AI 开发一个项目，结果它没急着写代码，先追着我问了 25 个问题。</p>
+<p>产品边界是什么？数据怎么存？最后怎么才算完成？.....</p>
+<p>我跑完才发现，它不是问题多，而是在动手之前，把我自己都没想清楚的需求一层层逼出来。</p>
+<p>因为 AI 开发最危险的，不是代码写错，而是它把一个错误的需求，做得又快又完整。</p>
+<p>很多人会把一个复杂需求，压缩成一句“帮我开发一个 ×××”，然后直接让 AI 执行。</p>
+<p>最后又耗费时间、又耗费token，功能还没实现。</p>
+<p>为了解决这个问题，我试了 Matt Pocock 开源的一套工程级 Skills，目前在 GitHub 上已经超过 17 万 Star。</p>
+<p>它没有让 AI 直接写代码，而是先问清需求、写成规范、拆好任务，最后才进入开发。</p>
+<p>我用 GPT-5.6 跑了一天，目前最顺手的是这条链路：</p>
+<p>grill-with-docs → to-spec → to-tickets → implement。</p>
+<p>第一步，grill-with-docs。</p>
+<p>你给它一个模糊需求，它不会立刻开始写代码，而是像一个很难缠的技术负责人，不停的追问你。</p>
+<p>我在用这个skill的时候，它足足问了 25 个问题。因为这些问题在开发前不想清楚，后面 AI 写得越快，你返工得越快。</p>
+<p>而且它不只是问完就算了，还会把项目里的专业术语和关键决策沉淀到文档里，后面无论是新的会话还是新的Agent ，不需要每次重新猜。</p>
+<p>第二步，to-spec。</p>
+<p>它会把前面的讨论整理成一份能验收的需求文档：做什么、不做什么，怎样才算做对。</p>
+<p>这一步的价值不是&quot;写文档&quot;，是把散落在对话里的共识，变成一个所有人（包括AI）都能反复对照的基准线。</p>
+<p>第三步，to-tickets。把需求拆成能独立运行、独立测试的小闭环。这里面有个反常识的概念——纵向切片。举个例子，做一个外卖点餐小程序</p>
+<p>很多人拆任务，会按照技术层来拆：第一个任务 建数据库，第二个任务写后端接口，第三个做前端页面。每个任务看起来都完成了，但在最后一层打通之前，用户什么都用不了，你也很难单独验证前面到底做对没有。纵向切片是反过来：先选一个最小但完整的用户动作。比如第一个任务 只卖一个固定套餐，但从页面下单、后端创建订单、数据库保存，到最后显示下单成功，整条链路全部打通。第二个任务再加入购物车，第三个任务接入真实支付。每完成一个任务，系统都会多出一个能运行、能演示、能测试的完整功能。</p>
+<p>第四步，implement。实现功能</p>
+<p>到这里才真正开始写代码。它会在适合的边界使用 TDD，过程中持续运行测试，完成后再进行代码审查并提交。</p>
+<p>这个审查会同时看两件事：一是代码有没有违反项目规范，二是代码有没有实现原来的需求。</p>
+<p>代码写得很漂亮，但需求做错了，不行。</p>
+<p>需求做对了，但把项目架构踩烂了，也不行。</p>
+<p>最后总结一下 一个完整的开发流程应该是第一步 通过追问澄清需求：grill-with-docs</p>
+<p>第二步 基于讨论结果生成PRD文档： to-spec</p>
+<p>第三步 将PRD文档拆分成可独立运行的子任务：to-tickets</p>
+<p>第四步  完成代码开发和git管理：implement</p>
+<p>整套skill的安装方法也很简单，执行以下命令，即可按需选择。</p>
+<pre>npx skills@latest add mattpocock/skills</pre>
+<p>如果你在某些时候不知道该调用哪个skill，那你可以直接调用ask-matt 这个skill，它会根据你的任务帮你导航</p></div>
+ <div class="next"><span>继续阅读</span><a class="more" href="/articles/doubao-video/">给豆包一句话，能做出一条产品宣传片吗？ <svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div></article></main>
+<footer><div class="wrap foot"><span>© 2026 DragonSight <span class="byline"> · LIGHT</span></span><div class="foot-links"><a href="/about/">关于我</a><a href="/feed.xml">RSS</a><a href="https://github.com/dragon-hh" target="_blank" rel="noopener noreferrer">GitHub <svg class="i i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="icon" href="#top" aria-label="回到顶部"><svg class="i i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div></div></footer>
+<dialog id="find" aria-label="全站搜索"><div class="query"><svg class="i i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg><input aria-label="输入搜索内容" type="search" autocomplete="off" placeholder="搜索文章、项目、日报…" autofocus>
+<button class="icon close" aria-label="关闭搜索"><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div><div id="results" aria-live="polite"></div><small>↑ ↓ 选择　 Enter 打开　 Esc 关闭</small></dialog>
+</body></html>
