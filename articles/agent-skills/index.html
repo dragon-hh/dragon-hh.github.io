@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>什么是 Skill？从挑选到第一次使用 · DragonSight</title><meta name="description" content="按任务挑技能，再看看为什么不需要把所有说明一次塞进对话。">
+<meta name="theme-color" content="#fdfaf4"><meta property="og:title" content="什么是 Skill？从挑选到第一次使用 · DragonSight"><meta property="og:description" content="按任务挑技能，再看看为什么不需要把所有说明一次塞进对话。">
+<meta property="og:image" content="https://dragon-hh.github.io/assets/mountain.webp"><meta property="og:url" content="https://dragon-hh.github.io/articles/agent-skills/">
+<link rel="canonical" href="https://dragon-hh.github.io/articles/agent-skills/"><link rel="icon" href="/assets/dragon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="DragonSight 文章" href="/feed.xml">
+<link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/library.css"><script defer src="/assets/app.js"></script></head>
+<body id="top"><a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="/"><img width="39" height="32" src="/assets/dragon.svg" alt="">DragonSight</a>
+<nav aria-label="主导航" id="nav"><a href="/">首页</a><a href="/articles/" aria-current="page">文章</a><a href="/dailywrite/">创作库</a><a href="/daily/">AI 日报</a><a href="/projects/">项目</a><a href="/about/">关于我</a></nav>
+<div class="tools"><button class="search-open icon" title="搜索全站 (Ctrl + K)" aria-label="搜索全站" aria-haspopup="dialog"><svg class="i i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg></button><span class="sep"></span><a class="icon rss" href="/feed.xml" title="订阅文章 RSS" aria-label="订阅文章 RSS"><svg class="i i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2" fill="currentColor"/></svg></a>
+<button class="icon menu" aria-controls="nav" aria-label="展开导航" aria-expanded="false"><svg class="i i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div></header>
+<main class="wrap" id="main"><article class="reader"><a class="back" href="/articles/"><svg class="i i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H4m6-6-6 6 6 6"/></svg> 所有文章</a>
+ <h1>什么是 Skill？从挑选到第一次使用</h1><div class="meta"><span>AI 编程</span><b>·</b><time datetime="2026-02-07">2026.02.07</time><b>·</b>4 分钟阅读</div>
+ 
+ <div class="article-tools"><span>LIGHT · 原稿整理</span><a href="https://www.douyin.com/video/7604090738770529546" target="_blank" rel="noopener noreferrer">看原视频 <svg class="i i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button id="copy"><svg class="i i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></svg> <span role="status">复制链接</span></button></div>
+ 
+ <div class="prose"><p>Skill 是 AI Agent 的&quot;外挂&quot;工具箱，让它能完成单靠模型本身无法做到的事。</p>
+<p>它将提示词（Prompt） 与 可执行代码（Code） 封装成一个标准化的安装包。</p>
+<p>但 Skill 最大的价值，远不止&quot;好用&quot;两个字——</p>
+<p>它实现了知识的资产化。</p>
+<p>它能将垂直领域的专家经验，固化为可复用、可流通的代码技能。不仅实现了知识复利，更能让你的 Agent 像拥有十年经验的行业老兵一样，精准拆解复杂问题 而且越用越强。</p>
+<h2>在聊具体的神级 Skill 之前，必须先谈一个东西：skill.sh</h2>
+<p>它是 Vercel 官方推出的全球最大 Skill 仓库。</p>
+<p>超过 45000 个 Skill，按下载量和热度实时排名。</p>
+<p>它解决了一个致命问题——重复造轮子。</p>
+<p>你不需要在本地攒几百个零散的 Skill 文件，你只需要像装 App 一样，一行命令，就能把全球顶级开发者的智慧，装进你的 Agent 里。</p>
+<h2>必装 Skill 推荐</h2>
+<h2>元 Skill（Meta Skills）——Skill 的 Skill</h2>
+<p>1、skill-creator Anthropic 官方出品。 创建 Skill 的 Skill。</p>
+<p>当你想把自己的独门知识、</p>
+<p>工作流程、行业经验写成一个专属 Skill，就用它。</p>
+<p>使用方法极其简单：</p>
+<p>&quot;我想创建一个 某某Skill，它的工作流程是 1、2、3……&quot;</p>
+<p>你只需要描述一个大概的想法，它就会自动帮你把零散的经验，生成一个符合 Agent 标准的完整 Skill。</p>
+<p>从此，你的知识不再是一次性消耗品，而是可以反复调用的数字资产。</p>
+<p>2、find-skills Vercel 官方出品。 寻找 Skill 的 Skill。</p>
+<p>skill.sh 上有几万个技能</p>
+<p>一个个浏览器翻找、对比、下载？太痛苦了。</p>
+<p>有了 find-skills，你只需要说一句话：</p>
+<p>&quot;帮我找一个写 PPT 的 Skill&quot; &quot;帮我找一个能爬取视频的 Skill&quot;</p>
+<p>它会自动在 skill.sh 里精准匹配，</p>
+<p>列出最优选项，一键安装。</p>
+<p>下面我列出了全球下载量最高的前十个skill，涵盖前端工程化、设计美学</p>
+<p>浏览器自动化、垂直领域开发四大方向。</p>
+<p>根据你的业务需求，按需安装即可。</p>
+<h2>除了 Claude Code，还有哪些工具支持 Skill？</h2>
+<p>Skill 机制虽好，生态才是关键。</p>
+<p>目前主流厂商支持情况如下：</p>
+<p>• Anthropic Claude Code（T0 梯队） 目前对 Skill 支持最好、</p>
+<p>• 最原生的工具，体验最丝滑。</p>
+<p>• Codex</p>
+<p>• Gemini</p>
+<p>• Cursor</p>
+<p>• Trae</p>
+<p>• OpenCode，也是支持的</p>
+<h2>为什么它比单纯的 Prompt 强得多？</h2>
+<p>核心就八个字——动态加载，渐进披露。</p>
+<p>整个过程是这样的：</p>
+<p>当你安装 Skill 时，</p>
+<p>Agent 并没有把几万字的说明书塞进上下文，</p>
+<p>它只记录了 Skill 的名称和简介</p>
+<p>当你问“帮我查一下数据库”时，</p>
+<p>Claude Code 的路由器发现这匹配了 database-skill 的简介。</p>
+<p>此时，系统才动态读取该 Skill 的详细操作手册和脚本。</p>
+<p>执行脚本，获取真实反馈。</p>
+<p>最后将执行结果返回给你。</p>
+<p>这套机制的精妙之处在于：</p>
+<p>Agent 拥有了无限扩展的技能树，但平时又保持极度轻量的运行状态。</p>
+<p>用不到的知识不占资源，用到时瞬间满血加载。</p></div>
+ <div class="next"><span>继续阅读</span><a class="more" href="/articles/claude-vscode/">在 VS Code 里看懂 Claude 改了什么 <svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div></article></main>
+<footer><div class="wrap foot"><span>© 2026 DragonSight <span class="byline"> · LIGHT</span></span><div class="foot-links"><a href="/about/">关于我</a><a href="/feed.xml">RSS</a><a href="https://github.com/dragon-hh" target="_blank" rel="noopener noreferrer">GitHub <svg class="i i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="icon" href="#top" aria-label="回到顶部"><svg class="i i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div></div></footer>
+<dialog id="find" aria-label="全站搜索"><div class="query"><svg class="i i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg><input aria-label="输入搜索内容" type="search" autocomplete="off" placeholder="搜索文章、选题、笔记、日报…" autofocus>
+<button class="icon close" aria-label="关闭搜索"><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div><div id="results" aria-live="polite"></div><small>↑ ↓ 选择　 Enter 打开　 Esc 关闭</small></dialog>
+</body></html>

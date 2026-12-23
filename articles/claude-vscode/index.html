@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在 VS Code 里看懂 Claude 改了什么 · DragonSight</title><meta name="description" content="左边看文件，中间聊需求，右边检查改动。拿一个 Remotion 项目试试。">
+<meta name="theme-color" content="#fdfaf4"><meta property="og:title" content="在 VS Code 里看懂 Claude 改了什么 · DragonSight"><meta property="og:description" content="左边看文件，中间聊需求，右边检查改动。拿一个 Remotion 项目试试。">
+<meta property="og:image" content="https://dragon-hh.github.io/assets/mountain.webp"><meta property="og:url" content="https://dragon-hh.github.io/articles/claude-vscode/">
+<link rel="canonical" href="https://dragon-hh.github.io/articles/claude-vscode/"><link rel="icon" href="/assets/dragon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="DragonSight 文章" href="/feed.xml">
+<link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/library.css"><script defer src="/assets/app.js"></script></head>
+<body id="top"><a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="/"><img width="39" height="32" src="/assets/dragon.svg" alt="">DragonSight</a>
+<nav aria-label="主导航" id="nav"><a href="/">首页</a><a href="/articles/" aria-current="page">文章</a><a href="/dailywrite/">创作库</a><a href="/daily/">AI 日报</a><a href="/projects/">项目</a><a href="/about/">关于我</a></nav>
+<div class="tools"><button class="search-open icon" title="搜索全站 (Ctrl + K)" aria-label="搜索全站" aria-haspopup="dialog"><svg class="i i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg></button><span class="sep"></span><a class="icon rss" href="/feed.xml" title="订阅文章 RSS" aria-label="订阅文章 RSS"><svg class="i i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2" fill="currentColor"/></svg></a>
+<button class="icon menu" aria-controls="nav" aria-label="展开导航" aria-expanded="false"><svg class="i i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div></header>
+<main class="wrap" id="main"><article class="reader"><a class="back" href="/articles/"><svg class="i i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H4m6-6-6 6 6 6"/></svg> 所有文章</a>
+ <h1>在 VS Code 里看懂 Claude 改了什么</h1><div class="meta"><span>AI 编程</span><b>·</b><time datetime="2026-02-05">2026.02.05</time><b>·</b>2 分钟阅读</div>
+ 
+ <div class="article-tools"><span>LIGHT · 原稿节选</span><a href="https://www.douyin.com/video/7603380758333508904" target="_blank" rel="noopener noreferrer">看原视频 <svg class="i i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button id="copy"><svg class="i i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></svg> <span role="status">复制链接</span></button></div>
+ 
+ <div class="prose"><p>有多少人现在还在对着黑乎乎的命令行 敲 Claude Code 的？评论区扣个1 别折腾那个小黑框了！</p>
+<p>官方其实早就把核武器塞进 VS Code 里了！是不是觉得命令行里看代码改动特别累？</p>
+<p>Claude Code 的最佳实践 绝对是在 VS Code 里！体验过就会爱上这种上帝视角：左边： 工程文件目录，一目了然。</p>
+<p>中间： Claude 对话框，随时发号施令。右边： 代码变动实时预览，改了哪里一眼便知。</p>
+<p>🛠️ 30秒安装指南 点卡左边扩展商店。搜索 Claude Code 认准 那个下载量最高 Anthropic 官方出品的插件。</p>
+<p>然后你的工程里 就会出现这个黄色的小按钮 点一下就能使用 光说不练假把式，给你们看个炸裂的 打开一个remotion项目，准备好文案素材，输入了这行命令 接下来发生了什么：🤖 它自动触发了“头脑风暴”技能（Brainstorming）。</p>
+<p>🎬 它自动构思场景，决定画面该展示什么。💻 它自动加载 Remotion Skill，开始写代码。</p>
+<p>⚡ 它自己测试、自己运行、自己修复 Bug。最终给我交付了一个完整的黑客风视频。</p></div>
+ <div class="next"><span>继续阅读</span><a class="more" href="/articles/claude-team/">让 Claude Code 像团队一样分工 <svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div></article></main>
+<footer><div class="wrap foot"><span>© 2026 DragonSight <span class="byline"> · LIGHT</span></span><div class="foot-links"><a href="/about/">关于我</a><a href="/feed.xml">RSS</a><a href="https://github.com/dragon-hh" target="_blank" rel="noopener noreferrer">GitHub <svg class="i i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="icon" href="#top" aria-label="回到顶部"><svg class="i i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div></div></footer>
+<dialog id="find" aria-label="全站搜索"><div class="query"><svg class="i i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg><input aria-label="输入搜索内容" type="search" autocomplete="off" placeholder="搜索文章、选题、笔记、日报…" autofocus>
+<button class="icon close" aria-label="关闭搜索"><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div><div id="results" aria-live="polite"></div><small>↑ ↓ 选择　 Enter 打开　 Esc 关闭</small></dialog>
+</body></html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本地模型怎么接到编程工具里？ · DragonSight</title><meta name="description" content="从选择模型到在本机运行，回看我把 Gemma 接到工具里的过程。">
+<meta name="theme-color" content="#fdfaf4"><meta property="og:title" content="本地模型怎么接到编程工具里？ · DragonSight"><meta property="og:description" content="从选择模型到在本机运行，回看我把 Gemma 接到工具里的过程。">
+<meta property="og:image" content="https://dragon-hh.github.io/assets/mountain.webp"><meta property="og:url" content="https://dragon-hh.github.io/articles/gemma-local/">
+<link rel="canonical" href="https://dragon-hh.github.io/articles/gemma-local/"><link rel="icon" href="/assets/dragon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="DragonSight 文章" href="/feed.xml">
+<link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/library.css"><script defer src="/assets/app.js"></script></head>
+<body id="top"><a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="/"><img width="39" height="32" src="/assets/dragon.svg" alt="">DragonSight</a>
+<nav aria-label="主导航" id="nav"><a href="/">首页</a><a href="/articles/" aria-current="page">文章</a><a href="/dailywrite/">创作库</a><a href="/daily/">AI 日报</a><a href="/projects/">项目</a><a href="/about/">关于我</a></nav>
+<div class="tools"><button class="search-open icon" title="搜索全站 (Ctrl + K)" aria-label="搜索全站" aria-haspopup="dialog"><svg class="i i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg></button><span class="sep"></span><a class="icon rss" href="/feed.xml" title="订阅文章 RSS" aria-label="订阅文章 RSS"><svg class="i i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2" fill="currentColor"/></svg></a>
+<button class="icon menu" aria-controls="nav" aria-label="展开导航" aria-expanded="false"><svg class="i i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div></header>
+<main class="wrap" id="main"><article class="reader"><a class="back" href="/articles/"><svg class="i i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H4m6-6-6 6 6 6"/></svg> 所有文章</a>
+ <h1>本地模型怎么接到编程工具里？</h1><div class="meta"><span>AI 编程</span><b>·</b><time datetime="2026-04-20">2026.04.20</time><b>·</b>3 分钟阅读</div>
+ 
+ <div class="article-tools"><span>LIGHT · 原稿整理</span><a href="https://www.douyin.com/article/7630698435666038051" target="_blank" rel="noopener noreferrer">看原图文 <svg class="i i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button id="copy"><svg class="i i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></svg> <span role="status">复制链接</span></button></div>
+ 
+ <div class="prose"><p>今天这个视频，手把手带你从零部署 谷歌最强开源模型Gemma4，并把他们接入OpenClaw、ClaudeCode 以及任何支持自定义模型的AI工具。</p>
+<p>全程只需要会用鼠标 和复制粘贴。</p>
+<p>第一步下载ollama</p>
+<p>首先，什么是Ollama？</p>
+<p>它是一个本地大模型运行工具。模型下载、推理引擎、API服务，一个App全部搞定。</p>
+<p>你不需要懂Python、不需要配环境——装上它，模型就跑起来了。完全开源、完全免费。</p>
+<p>安装ollama。</p>
+<p>第二步选择模型</p>
+<p>ollama支持几乎所有开源模型，这里我们选择谷歌最新开源的多模态大模型：Gemma 4，</p>
+<p>它有四个尺寸，适配不同显存的机器。</p>
+<p>2b参数。适合快速问答，不要指望它做复杂推理。</p>
+<p>4b参数，这个尺寸是大多数人 能部署的最大参数</p>
+<p>26b参数，这个版本速度快、显存省，能力基本不打折，是整个家族里 性价比最高的版本。</p>
+<p>31b，所有参数全部激活，能力最强，</p>
+<p>第三步，设置模型最大上下文的大小 下载完模型之后，你一定要检查一件事：ollama设置中模型的最大上下文窗口大小。</p>
+<p>它决定了模型每次 能记住多少对话内容。设太小，模型变笨。设太大，直接崩溃。</p>
+<p>所以你要根据自己的显存，设置一个合理的值。设置方式很简单，在设置里直接勾选即可。</p>
+<p>第四步：在Claude Code或OpenClaw里 接入本地模型。</p>
+<p>模型跑起来之后，Ollama会自动在本地 开放一个API接口。</p>
+<p>这个接口完全兼容 OpenAI和Anthropic格式，也就是说——所有支持自定义API地址的AI工具，几乎都能直接接入 你的本地Gemma 4。</p>
+<p>接下来给大家演示一下 如何接入claudecode。打开cc switch 点击claudecode、依次输入 供应商名称、apikey、请求地址、模型名称 点击添加后，就已经生效了 打开claudecode即可使用 OpenClaw的接入流程是一样的，</p>
+<p>大家直接看图。</p>
+<p>好，完整流程走完，我们来过一遍：</p>
+<p>第一步：下载安装Ollama。第二步：根据显存选合适的模型。第三步：设置合理的上下文大小，第四步：在Claude Code或OpenClaw里 接入本地模型。</p>
+<p>零费用、本地运行、数据不出本机。这套方案我建议 每个有显卡的用户都试一遍。</p>
+<p>我把所有的步骤整理成立一份文档，方便大家实操。我们下期见。</p></div>
+ <div class="next"><span>继续阅读</span><a class="more" href="/articles/video-notes/">把收藏夹里的长视频做成学习笔记 <svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div></article></main>
+<footer><div class="wrap foot"><span>© 2026 DragonSight <span class="byline"> · LIGHT</span></span><div class="foot-links"><a href="/about/">关于我</a><a href="/feed.xml">RSS</a><a href="https://github.com/dragon-hh" target="_blank" rel="noopener noreferrer">GitHub <svg class="i i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="icon" href="#top" aria-label="回到顶部"><svg class="i i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div></div></footer>
+<dialog id="find" aria-label="全站搜索"><div class="query"><svg class="i i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg><input aria-label="输入搜索内容" type="search" autocomplete="off" placeholder="搜索文章、选题、笔记、日报…" autofocus>
+<button class="icon close" aria-label="关闭搜索"><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div><div id="results" aria-live="polite"></div><small>↑ ↓ 选择　 Enter 打开　 Esc 关闭</small></dialog>
+</body></html>

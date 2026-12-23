@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从手机上给 Claude Code 派个任务 · DragonSight</title><meta name="description" content="经由 OpenClaw 转交，或者在群聊里直接沟通。我用一个笔记应用试了两种方式。">
+<meta name="theme-color" content="#fdfaf4"><meta property="og:title" content="从手机上给 Claude Code 派个任务 · DragonSight"><meta property="og:description" content="经由 OpenClaw 转交，或者在群聊里直接沟通。我用一个笔记应用试了两种方式。">
+<meta property="og:image" content="https://dragon-hh.github.io/assets/mountain.webp"><meta property="og:url" content="https://dragon-hh.github.io/articles/openclaw-acp/">
+<link rel="canonical" href="https://dragon-hh.github.io/articles/openclaw-acp/"><link rel="icon" href="/assets/dragon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="DragonSight 文章" href="/feed.xml">
+<link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/library.css"><script defer src="/assets/app.js"></script></head>
+<body id="top"><a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="/"><img width="39" height="32" src="/assets/dragon.svg" alt="">DragonSight</a>
+<nav aria-label="主导航" id="nav"><a href="/">首页</a><a href="/articles/" aria-current="page">文章</a><a href="/dailywrite/">创作库</a><a href="/daily/">AI 日报</a><a href="/projects/">项目</a><a href="/about/">关于我</a></nav>
+<div class="tools"><button class="search-open icon" title="搜索全站 (Ctrl + K)" aria-label="搜索全站" aria-haspopup="dialog"><svg class="i i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg></button><span class="sep"></span><a class="icon rss" href="/feed.xml" title="订阅文章 RSS" aria-label="订阅文章 RSS"><svg class="i i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2" fill="currentColor"/></svg></a>
+<button class="icon menu" aria-controls="nav" aria-label="展开导航" aria-expanded="false"><svg class="i i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div></header>
+<main class="wrap" id="main"><article class="reader"><a class="back" href="/articles/"><svg class="i i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H4m6-6-6 6 6 6"/></svg> 所有文章</a>
+ <h1>从手机上给 Claude Code 派个任务</h1><div class="meta"><span>AI 编程</span><b>·</b><time datetime="2026-03-26">2026.03.26</time><b>·</b>3 分钟阅读</div>
+ 
+ <div class="article-tools"><span>LIGHT · 原稿整理</span><a href="https://www.douyin.com/video/7621438252230151466" target="_blank" rel="noopener noreferrer">看原视频 <svg class="i i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button id="copy"><svg class="i i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></svg> <span role="status">复制链接</span></button></div>
+ 
+ <div class="prose"><p>OpenClaw可以直接 调度Claude Code 这两个工具 你可能都在用 但这样组合 你大概没试过</p>
+<p>对于追求极致代码质量 和完成度的开发者来说 Claude Code依然是 编程领域的巅峰 而OpenClaw则擅长 处理日常自动化 和智能调度 将两者结合 可以实现 一加一大于二的效果</p>
+<p>OpenClaw 调用Claude Code 是通过ACP协议实现的 一共有两种模式</p>
+<p>第一种 代理模式 你只需要 跟OpenClaw对话 告诉它 你想要开发什么 OpenClaw会自动 把任务转派给 Claude Code Claude Code 写完代码后 OpenClaw再把结果 汇总反馈给你</p>
+<p>第二种 直连模式</p>
+<p>这种模式下 你跳过了 OpenClaw的中间层 直接跟 Claude Code对话 你发出去的每一条消息 都是Claude Code 在接收和响应 这种模式 只能在聊天软件的 Channel里使用 不能在WebUI里用 它最大的优势是</p>
+<p>你可以在手机上 直接跟 Claude Code编程 随时随地写代码</p>
+<p>好 先看第一种 代理模式的实际效果 我在OpenClaw的界面里 直接下了一个任务 帮我开发一个 笔记管理系统</p>
+<p>OpenClaw收到后 回复说 任务已收到 正在派发给 Claude Code执行</p>
+<p>我打开代码检查了一下 对应的目录下 确实有完整的代码 完成度很高</p>
+<p>再来看第二种 直连模式 这次我是 在飞书里操作的 我先验证一下 直接问它 你是OpenClaw 还是Claude Code 它回复说 我是Claude Code 说明直连成功了 我现在是在跟 Claude Code直接对话</p>
+<p>然后我输入任务 帮我开发一个 日记管理系统 web版 它很快就完成了 代码质量同样不错 整个过程 我都是在手机上完成的 没碰电脑一下</p>
+<p>大家感受一下这个场景 你在地铁上 在咖啡厅 甚至在床上 随手就能让 Claude Code帮你写 一个完整的项目</p>
+<p>接下来是 大家最关心的部分 怎么配置 其实非常简单 一共两步</p>
+<p>第一步 安装ACPX插件 把下面这段安装命令 直接发给你的 OpenClaw 让它帮你自动安装</p>
+<p>第二步 验证 安装完成后 给它一个 实际的编码任务 比如 用ACPX帮我写一个 Hello World项目 如果它成功调用 Claude Code 并生成了相应的代码 说明安装成功</p>
+<p>最后总结一下 这套方案的本质 是让AI形成协作链 OpenClaw负责 理解需求 调度任务 管理流程 Claude Code负责 高质量的代码生成 和执行</p>
+<p>不是单打独斗 而是协同作战</p></div>
+ <div class="next"><span>继续阅读</span><a class="more" href="/articles/openclaw-team/">七个 Agent，一个飞书群 <svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div></article></main>
+<footer><div class="wrap foot"><span>© 2026 DragonSight <span class="byline"> · LIGHT</span></span><div class="foot-links"><a href="/about/">关于我</a><a href="/feed.xml">RSS</a><a href="https://github.com/dragon-hh" target="_blank" rel="noopener noreferrer">GitHub <svg class="i i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="icon" href="#top" aria-label="回到顶部"><svg class="i i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div></div></footer>
+<dialog id="find" aria-label="全站搜索"><div class="query"><svg class="i i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg><input aria-label="输入搜索内容" type="search" autocomplete="off" placeholder="搜索文章、选题、笔记、日报…" autofocus>
+<button class="icon close" aria-label="关闭搜索"><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div><div id="results" aria-live="polite"></div><small>↑ ↓ 选择　 Enter 打开　 Esc 关闭</small></dialog>
+</body></html>

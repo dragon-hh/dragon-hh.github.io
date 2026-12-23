@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>七个 Agent，一个飞书群 · DragonSight</title><meta name="description" content="以一份 AI 早报为例，看看从我提需求到大家交方案，中间发生了什么。">
+<meta name="theme-color" content="#fdfaf4"><meta property="og:title" content="七个 Agent，一个飞书群 · DragonSight"><meta property="og:description" content="以一份 AI 早报为例，看看从我提需求到大家交方案，中间发生了什么。">
+<meta property="og:image" content="https://dragon-hh.github.io/assets/mountain.webp"><meta property="og:url" content="https://dragon-hh.github.io/articles/openclaw-team/">
+<link rel="canonical" href="https://dragon-hh.github.io/articles/openclaw-team/"><link rel="icon" href="/assets/dragon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="DragonSight 文章" href="/feed.xml">
+<link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/library.css"><script defer src="/assets/app.js"></script></head>
+<body id="top"><a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="/"><img width="39" height="32" src="/assets/dragon.svg" alt="">DragonSight</a>
+<nav aria-label="主导航" id="nav"><a href="/">首页</a><a href="/articles/" aria-current="page">文章</a><a href="/dailywrite/">创作库</a><a href="/daily/">AI 日报</a><a href="/projects/">项目</a><a href="/about/">关于我</a></nav>
+<div class="tools"><button class="search-open icon" title="搜索全站 (Ctrl + K)" aria-label="搜索全站" aria-haspopup="dialog"><svg class="i i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg></button><span class="sep"></span><a class="icon rss" href="/feed.xml" title="订阅文章 RSS" aria-label="订阅文章 RSS"><svg class="i i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2" fill="currentColor"/></svg></a>
+<button class="icon menu" aria-controls="nav" aria-label="展开导航" aria-expanded="false"><svg class="i i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div></header>
+<main class="wrap" id="main"><article class="reader"><a class="back" href="/articles/"><svg class="i i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H4m6-6-6 6 6 6"/></svg> 所有文章</a>
+ <h1>七个 Agent，一个飞书群</h1><div class="meta"><span>独立开发</span><b>·</b><time datetime="2026-03-18">2026.03.18</time><b>·</b>4 分钟阅读</div>
+ 
+ <div class="article-tools"><span>LIGHT · 原稿整理</span><a href="https://www.douyin.com/video/7618582013578120463" target="_blank" rel="noopener noreferrer">看原视频 <svg class="i i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button id="copy"><svg class="i i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></svg> <span role="status">复制链接</span></button></div>
+ 
+ <div class="prose"><p>我研究了三天三夜 终于把OpenClaw的 Agent团队搭建 彻底跑通了 7个Agent 一个群聊 自动协作 我只说做什么 CEO自动拆解任务 协调各部门 各部门做完自动汇报 这可能是目前最接近 一人公司的玩法 今天 我把所有步骤</p>
+<p>一次性讲清楚</p>
+<p>先给大家看最终效果 这是我搭好的 一个7人Agent团队 在飞书同一个群聊里 CEO 负责理解我的需求 拆解任务 分配给各部门 产品部 负责需求分析和PRD输出 开发部 负责技术方案和代码实现 设计部 负责UI方案 市场部 负责推广策略</p>
+<p>数据部 负责数据分析和效果追踪 运维部 负责部署和监控</p>
+<p>上周我想做一个 AI每日早报的 自动推送工具 我在群里跟CEO说 我想做一个工具 每天早上8点 自动抓取 AI领域的新闻 生成一篇早报 推送到我的社交媒体</p>
+<p>然后CEO 把这个需求 拆成了四个子任务 产品部 定义早报的内容结构 和信息源 开发部 写下载脚本和推送接口 市场部 确定标题风格和受众定位 数据部 设计阅读量追踪方案</p>
+<p>每个部门 各自输出了方案 CEO汇总之后 给我一份完整的执行计划 整个过程 我只发了一句话 这就是今天 我要教大家搭建的东西</p>
+<p>在动手之前 先花30秒 了解一下原理 OpenClaw的 多Agent机制 本质上是这样的 一个Gateway实例 多个工作区 每个工作区 就是一个独立的Agent 它们共享 同一套基础设施 但各自有独立的 角色设定 模型配置</p>
+<p>聊天渠道绑定 理解了这个 搭建就变得很简单 总共两个步骤 第一步 在OpenClaw中 创建多个Agent 搭建方式有两种 第一种 通过命令行交互式创建 一行命令搞定 打开终端 运行下面这行命令 这种方式的好处是 不用修改配置文件</p>
+<p>跟着提示一步步选就行</p>
+<p>第二种方式 直接修改配置文件 特别适合 一次性创建多个Agent 打开你的 openclaw.json 配置文件 需要改三个地方 示例配置文件如图</p>
+<p>第二步 配置聊天渠道 很多朋友卡在这一步 不知道怎么 在飞书上创建机器人 步骤如下 重复建7个很枯燥 所以 我做了一个 创建飞书机器人的Skill 你把这个Skill 安装给你的OpenClaw 然后告诉它 帮我创建一个飞书机器人</p>
+<p>它会自动打开浏览器 自动填写表单 自动完成创建</p>
+<p>搭好之后 最有意思的玩法是 建立指挥链 我给CEO的设定是 当用户提出需求时 你需要 1 分析需求的本质目的 2 将需求拆解为 产品 技术 设计 市场 等维度的子任务 3 将子任务 分别@对应部门 下达清晰的任务指令 4 在所有部门回复后</p>
+<p>汇总结果向我报告</p>
+<p>这样一来 我的工作流变成了 我指挥CEO CEO指挥各部门 我验收最终结果 我只需要 跟一个人说话 剩下的全部自动流转</p>
+<p>未来的工作 可能不需要那么多人了 需要的是一支 听话 高效 24小时在线的 Agent团队</p>
+<p>我把今天讲的所有内容 包括配置文件模板 飞书机器人创建步骤 自动创建机器人的Skill 全部整理成了一份文档 感兴趣的一键三连 我分享给大家</p></div>
+ <div class="next"><span>继续阅读</span><a class="more" href="/articles/openclaw-minimax/">给 OpenClaw 接上 MiniMax 之后 <svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div></article></main>
+<footer><div class="wrap foot"><span>© 2026 DragonSight <span class="byline"> · LIGHT</span></span><div class="foot-links"><a href="/about/">关于我</a><a href="/feed.xml">RSS</a><a href="https://github.com/dragon-hh" target="_blank" rel="noopener noreferrer">GitHub <svg class="i i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="icon" href="#top" aria-label="回到顶部"><svg class="i i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div></div></footer>
+<dialog id="find" aria-label="全站搜索"><div class="query"><svg class="i i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg><input aria-label="输入搜索内容" type="search" autocomplete="off" placeholder="搜索文章、选题、笔记、日报…" autofocus>
+<button class="icon close" aria-label="关闭搜索"><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div><div id="results" aria-live="polite"></div><small>↑ ↓ 选择　 Enter 打开　 Esc 关闭</small></dialog>
+</body></html>

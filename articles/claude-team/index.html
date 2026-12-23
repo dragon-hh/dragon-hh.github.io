@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>让 Claude Code 像团队一样分工 · DragonSight</title><meta name="description" content="从一套开源配置里，看看规划、编程和审查这几件事怎么交接。">
+<meta name="theme-color" content="#fdfaf4"><meta property="og:title" content="让 Claude Code 像团队一样分工 · DragonSight"><meta property="og:description" content="从一套开源配置里，看看规划、编程和审查这几件事怎么交接。">
+<meta property="og:image" content="https://dragon-hh.github.io/assets/mountain.webp"><meta property="og:url" content="https://dragon-hh.github.io/articles/claude-team/">
+<link rel="canonical" href="https://dragon-hh.github.io/articles/claude-team/"><link rel="icon" href="/assets/dragon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="DragonSight 文章" href="/feed.xml">
+<link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/library.css"><script defer src="/assets/app.js"></script></head>
+<body id="top"><a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="/"><img width="39" height="32" src="/assets/dragon.svg" alt="">DragonSight</a>
+<nav aria-label="主导航" id="nav"><a href="/">首页</a><a href="/articles/" aria-current="page">文章</a><a href="/dailywrite/">创作库</a><a href="/daily/">AI 日报</a><a href="/projects/">项目</a><a href="/about/">关于我</a></nav>
+<div class="tools"><button class="search-open icon" title="搜索全站 (Ctrl + K)" aria-label="搜索全站" aria-haspopup="dialog"><svg class="i i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg></button><span class="sep"></span><a class="icon rss" href="/feed.xml" title="订阅文章 RSS" aria-label="订阅文章 RSS"><svg class="i i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2" fill="currentColor"/></svg></a>
+<button class="icon menu" aria-controls="nav" aria-label="展开导航" aria-expanded="false"><svg class="i i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div></header>
+<main class="wrap" id="main"><article class="reader"><a class="back" href="/articles/"><svg class="i i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H4m6-6-6 6 6 6"/></svg> 所有文章</a>
+ <h1>让 Claude Code 像团队一样分工</h1><div class="meta"><span>AI 编程</span><b>·</b><time datetime="2026-02-04">2026.02.04</time><b>·</b>5 分钟阅读</div>
+ 
+ <div class="article-tools"><span>LIGHT · 原稿整理</span><a href="https://www.douyin.com/video/7602978535447285032" target="_blank" rel="noopener noreferrer">看原视频 <svg class="i i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button id="copy"><svg class="i i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></svg> <span role="status">复制链接</span></button></div>
+ 
+ <div class="prose"><p>AI 写代码总翻车？Anthropic 黑客松冠军教你如何拥有一个专业的“AI 团队” Everything Claude Code 是一个针对全球最强智能体 Claude Code 的全面配置和增强套件。</p>
+<p>它出自Anthropic 黑客松冠军之手。它的目标是将一个通用的 AI 聊天编程助手，转变为一个能够处理复杂工程任务、具有长期记忆 且严格遵循开发标准的高级开发智能体团队。</p>
+<p>该项目主要解决了直接使用 ai编程时的三大痛点 1、上下文遗忘 (Context Amnesia) ai 通常“用完即忘”。</p>
+<p>本项目通过持久化钩子（Hooks）保存项目特定的知识，实现越用越顺手。2、 Token 浪费 (Token Economics) 为了避免每次都读取所有文件，引入了专门的子代理和智能检索，只在需要时获取必要信息。</p>
+<p>3、质量失控 (Quality Control)* 强制执行工程标准（如 TDD 测试驱动开发、安全审查） 防止 AI 生成“能跑但难以维护”的代码。</p>
+<p>接下来我带大家深度解析一下它的核心架构：</p>
+<h2>第一部分 Agent团队</h2>
+<p>该项目目前包含 13 个 预定义的专业agent，它们各司其职。我们可以将它分为三类：核心指挥层、通用工具人和领域专家。</p>
+<p>核心指挥层有两个代理组成：分别是：- Planner (规划师) : 项目的大脑。在编写任何代码之前，它负责分析需求、制定步骤、识别风险并生成 PLAN.md。</p>
+<p>-Architect (架构师) : 负责高层系统设计，决定目录结构，选择技术栈，并生成架构图。</p>
+<p>通用工具人 有六个，分别是：- 审查员： 对暂存区的代码进行通用质量审查（包括逻辑、风格、最佳实践）。</p>
+<p>- 测试向导 ： 专门负责引导测试驱动开发的流程。- bug修复师 : 专门分析编译器报错或运行时错误，并提出修复方案。</p>
+<p>- 重构清理师: 负责识别并删除死代码、优化冗余逻辑。- 文档更新员: 确保 README、API 文档与代码变更保持同步。</p>
+<p>- 端到端测试员： 负责生成和运行 Playwright 等 E2E 测试脚本。领域专家有五个，这些是按需调用的特定技术栈专家：1、安全审计师 专注于全球通用的 Web 应用十大高危安全漏洞清单、密钥泄漏、注入攻击等漏洞的审查。</p>
+<p>2、数据库专家 审查 SQL 查询性能、数据库设计和索引优化。3、go语言审查专家 4、 Go语言修bug专家：5、python语言专家 第二部分 持续学习，让claude拥有记忆 通过一套触发---观察---提取---存储--应用的自动化流程，让claude越来越懂你。</p>
+<p>具体实现原理如下：利用 hooks 机制，在每次会话结束时自动触发脚本。将本次会话的全部 Prompt 和 Response 发送给一个轻量级模型（如 Haiku）。</p>
+<p>脚本会要求模型回答：“用户在这个项目中有什么偏好？我们学到了什么新的错误修复模式？” 例如：用户总是要求在 SQL 字段名上加反引号。</p>
+<p>提取出的知识被保存为结构化的 JSON 数据或 Markdown 文件。包含：模式内容、置信度分数、适用场景 在下一次会话开始时，系统会自动读取这些记忆的文件，并将其注入到 Claude 的 System Prompt 。</p>
+<p>第三部分 通过斜杠命令，封装常用工作流 项目中包含 20多个自定义命令，按功能分可以分为四类：1、核心开发工作流 (Core Workflows) 它强制执行“计划 -&gt; 测试 (TDD) -&gt; 编码 -&gt; 审查 -&gt; 验证”的严谨工程路径，确保新功能的代码质量从一开始就是可靠的。</p>
+<p>2、修复与维护工作流 当项目出现bug自动修复，根据代码变更去更新文档，确保项目长期处于健康、整洁的状态。</p>
+<p>3.特定语言工作流 针对特定技术栈的“专家模式”，处理该语言特有的逻辑，往往比通用指令更有用 4、学习与进化工作流 它不让经验随对话结束而消失，而是通过“学习”和“进化”指令，将零散的解决问题的经验固化为永久的“技能”或“直觉”，并能在团队间导入导出，实现知识共享。</p>
+<p>第四部分 规则 一句话总结：这 8 个规则文件共同构成了一部‘虚拟工程师宪法’，从代码的安全性、协作的规范性到执行的效率，进行了全方位的硬性约束。</p>
+<p>安装的方式也很简单，执行下面两行命令，你就可以在任何项目中使用它！</p>
+<p>我把所有的安装和使用方法以及详细的介绍整理了一个文档，放在评论区了！</p></div>
+ <div class="next"><span>继续阅读</span><a class="more" href="/articles/remotion/">用代码写视频，适合什么人？ <svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div></article></main>
+<footer><div class="wrap foot"><span>© 2026 DragonSight <span class="byline"> · LIGHT</span></span><div class="foot-links"><a href="/about/">关于我</a><a href="/feed.xml">RSS</a><a href="https://github.com/dragon-hh" target="_blank" rel="noopener noreferrer">GitHub <svg class="i i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="icon" href="#top" aria-label="回到顶部"><svg class="i i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div></div></footer>
+<dialog id="find" aria-label="全站搜索"><div class="query"><svg class="i i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg><input aria-label="输入搜索内容" type="search" autocomplete="off" placeholder="搜索文章、选题、笔记、日报…" autofocus>
+<button class="icon close" aria-label="关闭搜索"><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div><div id="results" aria-live="polite"></div><small>↑ ↓ 选择　 Enter 打开　 Esc 关闭</small></dialog>
+</body></html>

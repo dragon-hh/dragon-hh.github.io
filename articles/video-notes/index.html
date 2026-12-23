@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>把收藏夹里的长视频做成学习笔记 · DragonSight</title><meta name="description" content="字幕留不住图表和代码。我把关键帧和文字放在一起整理。">
+<meta name="theme-color" content="#fdfaf4"><meta property="og:title" content="把收藏夹里的长视频做成学习笔记 · DragonSight"><meta property="og:description" content="字幕留不住图表和代码。我把关键帧和文字放在一起整理。">
+<meta property="og:image" content="https://dragon-hh.github.io/assets/mountain.webp"><meta property="og:url" content="https://dragon-hh.github.io/articles/video-notes/">
+<link rel="canonical" href="https://dragon-hh.github.io/articles/video-notes/"><link rel="icon" href="/assets/dragon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="DragonSight 文章" href="/feed.xml">
+<link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/library.css"><script defer src="/assets/app.js"></script></head>
+<body id="top"><a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="/"><img width="39" height="32" src="/assets/dragon.svg" alt="">DragonSight</a>
+<nav aria-label="主导航" id="nav"><a href="/">首页</a><a href="/articles/" aria-current="page">文章</a><a href="/dailywrite/">创作库</a><a href="/daily/">AI 日报</a><a href="/projects/">项目</a><a href="/about/">关于我</a></nav>
+<div class="tools"><button class="search-open icon" title="搜索全站 (Ctrl + K)" aria-label="搜索全站" aria-haspopup="dialog"><svg class="i i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg></button><span class="sep"></span><a class="icon rss" href="/feed.xml" title="订阅文章 RSS" aria-label="订阅文章 RSS"><svg class="i i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2" fill="currentColor"/></svg></a>
+<button class="icon menu" aria-controls="nav" aria-label="展开导航" aria-expanded="false"><svg class="i i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div></header>
+<main class="wrap" id="main"><article class="reader"><a class="back" href="/articles/"><svg class="i i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H4m6-6-6 6 6 6"/></svg> 所有文章</a>
+ <h1>把收藏夹里的长视频做成学习笔记</h1><div class="meta"><span>工具拆解</span><b>·</b><time datetime="2026-04-12">2026.04.12</time><b>·</b>2 分钟阅读</div>
+ 
+ <div class="article-tools"><span>LIGHT · 原稿整理</span><a href="https://www.douyin.com/video/7627850088028109222" target="_blank" rel="noopener noreferrer">看原视频 <svg class="i i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button id="copy"><svg class="i i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></svg> <span role="status">复制链接</span></button></div>
+ 
+ <div class="prose"><p>看完一个干货或者教学视频——然后就把它放在收藏夹吃灰 当时觉得全都懂了，关掉屏幕一想，脑子里一片空白。</p>
+<p>我花了很久才找到 一个真正解决这个问题的办法——今天分享给你。</p>
+<p>我们看学习视频，基本是这个流程：</p>
+<p>打开视频 → 硬着头皮看完 → 觉得自己懂了 → 划走 → 然后什么都没记住。</p>
+<p>所以我一直在找一个工具—能不能让AI替我&quot;消化&quot;完这个视频，直接给我一份我能看懂、能保存、能复习的东西？</p>
+<p>直到我找到了这个skill。</p>
+<p>我来演示一下，你们看这个效果。</p>
+<p>最终输出的笔记——内容完整、逻辑清晰 包括视频封面，通俗易懂的结构化的学习内容。最关键的是——它能识别视频里的图表、代码、公式，直接给你转化成可复用的内容。</p>
+<p>这个工具叫 video-render-pdf，是 一个 Agent Skill。</p>
+<p>它不是简单转字幕，它的工作逻辑分三层：</p>
+<p>第一层：字幕提取。不管视频有没有字幕，它都能拿到完整文字——没有字幕的话，它会先把音频下载下来，用 Whisper 本地转写。</p>
+<p>第二层：关键帧提取。每0.5秒截一帧，把视频里的图表、公式、代码这些「字幕捕捉不到的内容」全部提取出来。</p>
+<p>第三层：多模态理解。把字幕文字 + 关键帧画面一起交给 AI，让它判断什么是核心概念、什么是案例、什么是数据，然后重新组织成一份直接拿来复习的笔记。</p>
+<p>这就是为什么它生成的笔记不是字幕的堆砌，而是像一个真正懂这个内容的人帮你整理出来的。</p>
+<p>安装方式很简单，运行下面这行命令：</p>
+<pre>npx skills add wdkns/wdkns-skills</pre>
+<p>Claude Code、OpenClaw、Codex都能用（值得注意的是，需要agent有图像理解能力）</p></div>
+ <div class="next"><span>继续阅读</span><a class="more" href="/articles/chat-reflection/">这一年，我把时间给了谁？ <svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div></article></main>
+<footer><div class="wrap foot"><span>© 2026 DragonSight <span class="byline"> · LIGHT</span></span><div class="foot-links"><a href="/about/">关于我</a><a href="/feed.xml">RSS</a><a href="https://github.com/dragon-hh" target="_blank" rel="noopener noreferrer">GitHub <svg class="i i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="icon" href="#top" aria-label="回到顶部"><svg class="i i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div></div></footer>
+<dialog id="find" aria-label="全站搜索"><div class="query"><svg class="i i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg><input aria-label="输入搜索内容" type="search" autocomplete="off" placeholder="搜索文章、选题、笔记、日报…" autofocus>
+<button class="icon close" aria-label="关闭搜索"><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div><div id="results" aria-live="polite"></div><small>↑ ↓ 选择　 Enter 打开　 Esc 关闭</small></dialog>
+</body></html>

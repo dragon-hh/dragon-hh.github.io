@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一个下午，把想法做成能访问的网页 · DragonSight</title><meta name="description" content="我把从描述需求、检查效果到部署的过程拆开讲了一遍。">
+<meta name="theme-color" content="#fdfaf4"><meta property="og:title" content="一个下午，把想法做成能访问的网页 · DragonSight"><meta property="og:description" content="我把从描述需求、检查效果到部署的过程拆开讲了一遍。">
+<meta property="og:image" content="https://dragon-hh.github.io/assets/mountain.webp"><meta property="og:url" content="https://dragon-hh.github.io/articles/vibe-coding/">
+<link rel="canonical" href="https://dragon-hh.github.io/articles/vibe-coding/"><link rel="icon" href="/assets/dragon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="DragonSight 文章" href="/feed.xml">
+<link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/library.css"><script defer src="/assets/app.js"></script></head>
+<body id="top"><a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="/"><img width="39" height="32" src="/assets/dragon.svg" alt="">DragonSight</a>
+<nav aria-label="主导航" id="nav"><a href="/">首页</a><a href="/articles/" aria-current="page">文章</a><a href="/dailywrite/">创作库</a><a href="/daily/">AI 日报</a><a href="/projects/">项目</a><a href="/about/">关于我</a></nav>
+<div class="tools"><button class="search-open icon" title="搜索全站 (Ctrl + K)" aria-label="搜索全站" aria-haspopup="dialog"><svg class="i i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg></button><span class="sep"></span><a class="icon rss" href="/feed.xml" title="订阅文章 RSS" aria-label="订阅文章 RSS"><svg class="i i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2" fill="currentColor"/></svg></a>
+<button class="icon menu" aria-controls="nav" aria-label="展开导航" aria-expanded="false"><svg class="i i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div></header>
+<main class="wrap" id="main"><article class="reader"><a class="back" href="/articles/"><svg class="i i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H4m6-6-6 6 6 6"/></svg> 所有文章</a>
+ <h1>一个下午，把想法做成能访问的网页</h1><div class="meta"><span>独立开发</span><b>·</b><time datetime="2026-02-08">2026.02.08</time><b>·</b>5 分钟阅读</div>
+ 
+ <div class="article-tools"><span>LIGHT · 原稿整理</span><a href="https://www.douyin.com/video/7604485515164880163" target="_blank" rel="noopener noreferrer">看原视频 <svg class="i i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button id="copy"><svg class="i i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></svg> <span role="status">复制链接</span></button></div>
+ 
+ <div class="prose"><p>我用了一下午，做出了一个完整的网页应用，还部署上线了，任何人都能访问。关键是，我一行代码都没写。</p>
+<p>今天我把整个过程拆解给你，跟着做你也行。</p>
+<p>整个过程就四步。第一步，明确需求。第二步，生成原型。第三步，原型转代码。第四步，部署上线。</p>
+<p>接下来我一步一步给你讲清楚。</p>
+<p>先说第一步，头脑风暴，明确需求。这一步是整个流程里最重要的一步，很多人会忽略它，但我必须告诉你，你最终做出来的东西好不好，百分之八十取决于这一步做得扎不扎实。</p>
+<p>具体怎么做呢？打开 ChatGPT、Claude 或者 Gemini，随便选一个你顺手的就行。</p>
+<p>然后把你脑海中那个模糊的想法告诉它。不用担心说得不够清楚，你就像跟一个朋友聊天一样，把你想做什么、给谁用、大概想要什么功能，一股脑说出来就行。</p>
+<p>关键在于，你不要只聊一轮就结束了。你要多跟 AI 聊几轮。让它反问你，你没想到的地方它会帮你想到。</p>
+<p>你不确定的地方它会帮你分析利弊。就这样一来一回，聊个十几二十轮，你会发现你的想法越来越清晰了。</p>
+<p>聊到什么程度算够了呢？最好是能明确到你的应用有哪些模块，每个模块有哪些功能，一共有几个页面，每个页面上大概有什么内容，用户操作的流程是怎样的。</p>
+<p>当然，如果你觉得一次性想不了那么全，也没关系。你可以先只明确两三个最核心的功能，先做出来，后面再慢慢加。</p>
+<p>最后，让 AI 把你们所有的讨论成果汇总成一份文档，这份文档有个专业的名字叫 PRD，就是产品需求文档。</p>
+<p>好，拿到这份 PRD 之后，我们进入第二步，生成原型界面。这一步我们要用到一个工具，叫 Google Stitch。</p>
+<p>你把刚才那份完整的 PRD 文档扔给 Stitch，它就会根据你的需求，自动帮你画出应用的 UI 界面。</p>
+<p>生成之后你看一下，如果觉得哪里不好看，或者布局不合理，你就继续跟它说，让它调整。比如你想要暗黑风格，你就告诉它。</p>
+<p>你觉得某个按钮位置不对，你也告诉它。就这样反复微调，直到所有页面都让你满意为止。</p>
+<p>这一步结束之后，你手上应该有一套完整的、覆盖所有页面的应用原型。这个原型看起来已经很接近最终成品了，但它还只是一个壳，接下来我们要把它变成真正能跑的代码。</p>
+<p>进入第三步，原型转代码。在 Stitch 里面，有一个功能可以直接把你做好的原型导出到 Google AI Studio。</p>
+<p>导出之后，Google AI Studio 就会基于你的原型文件，自动生成一整套可以运行的前端代码。</p>
+<p>它默认使用的技术栈是 React 加 TypeScript，你不懂这些也没关系，不影响你用。</p>
+<p>如果你的项目比较简单，纯前端，不涉及什么后端服务器之类的，那你甚至可以直接在 Google AI Studio 里面就把所有事情做完。</p>
+<p>在里面预览、调试、修改，都可以。</p>
+<p>这里特别提一句，AI Studio 里可以一键把代码推到 GitHub，这一步一定要做，相当于给你的代码上了个保险，改崩了随时能回退。</p>
+<p>如果你的项目比较复杂，需要接后端服务，或者需要更精细的调整，那你可以把代码从 GitHub 拉到本地，用专业的编程工具继续开发。</p>
+<p>这里推荐几个工具，Claude Code、Cursor、Trae，都可以。选你喜欢的就行。遇到报错也不用慌，把报错信息直接扔给 AI，让它帮你修就行。</p>
+<p>记住一个原则，小步迭代，改一点测一点，不要一次改太多东西。</p>
+<p>好，代码搞定之后，我们来到最后一步，部署上线。这一步超级简单。打开 Vercel 这个网站，用你的 GitHub 账号登录，然后选择你刚才推送到 GitHub 的那个代码仓库，如果项目需要环境变量，比如一些 API Key 之类的，在部署页面填一下，然后点击部署。</p>
+<p>Vercel 会给你生成一个专属的网址，任何人通过这个网址就能访问你的应用。</p>
+<p>到这里，恭喜你，你已经拥有了一个完全属于自己的网页应用。从一个模糊的想法到一个真正上线的产品，整个过程你可能一行代码都没有手动写过。</p>
+<p>最后快速回顾一下。第一步，用 ChatGPT   跟 AI 聊清楚需求，输出一份 PRD 文档。</p>
+<p>第二步，把 PRD 扔给 Google Stitch，生成完整的 UI 原型。第三步，从 Stitch 导出到 Google AI Studio，自动生成代码，推送到 GitHub。</p>
+<p>如果需要的话，拉到本地用 Cursor 或者 Claude Code 继续完善。第四步，打开 Vercel，一键部署上线。</p>
+<p>我知道你可能觉得这些工具名字听着就头大，但你真正上手之后会发现，每一步其实都只是点几下鼠标 跟 AI 说几句话的事。</p>
+<p>先照着做一遍，做完你就懂了。我把完整的提示词、工具链接、源代码全都整理好了，拿到就能直接用。</p>
+<p>评论区扣个 6，我免费发给大家。</p></div>
+ <div class="next"><span>继续阅读</span><a class="more" href="/articles/agent-skills/">什么是 Skill？从挑选到第一次使用 <svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div></article></main>
+<footer><div class="wrap foot"><span>© 2026 DragonSight <span class="byline"> · LIGHT</span></span><div class="foot-links"><a href="/about/">关于我</a><a href="/feed.xml">RSS</a><a href="https://github.com/dragon-hh" target="_blank" rel="noopener noreferrer">GitHub <svg class="i i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="icon" href="#top" aria-label="回到顶部"><svg class="i i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div></div></footer>
+<dialog id="find" aria-label="全站搜索"><div class="query"><svg class="i i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg><input aria-label="输入搜索内容" type="search" autocomplete="off" placeholder="搜索文章、选题、笔记、日报…" autofocus>
+<button class="icon close" aria-label="关闭搜索"><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div><div id="results" aria-live="polite"></div><small>↑ ↓ 选择　 Enter 打开　 Esc 关闭</small></dialog>
+</body></html>
